@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { useCategories } from "@/hooks/useCategories";
 import { buildCategoryTree } from "@/lib/categoryTree";
-import { Image as ImageIcon, Upload, X, Plus, Pencil, Trash2, Search, Sparkles, Link2, CheckCircle2 } from "lucide-react";
+import { Image as ImageIcon, Upload, X, Plus, Pencil, Trash2, Search, Sparkles, Link2, CheckCircle2, Eye, Copy } from "lucide-react";
 import RichTextEditor from "@/components/admin/RichTextEditor";
 import ProductAgentChat from "@/components/admin/ProductAgentChat";
 import FieldAIButton from "@/components/admin/FieldAIButton";
@@ -163,6 +163,16 @@ export default function AdminProducts() {
   const remove = (id) => {
     if (!confirm("Delete this product?")) return;
     base44.entities.Product.delete(id).then(load);
+  };
+
+  const duplicate = (p) => {
+    const { id, created_date, updated_date, created_by_id, ...rest } = p;
+    base44.entities.Product.create({
+      ...rest,
+      name: `${p.name} (Copy)`,
+      slug: `${p.slug || p.name.toLowerCase().replace(/\s+/g, "-")}-copy`,
+      status: "draft",
+    }).then(load);
   };
 
   // Bulk edit / bulk delete
@@ -768,6 +778,8 @@ export default function AdminProducts() {
                 </div>
                 <div className="text-sm font-bold shrink-0">${(p.sale_price || p.price).toFixed(2)}</div>
                 <div className="flex items-center gap-1 shrink-0">
+                  <a href={`/product/${p.id}`} target="_blank" rel="noopener noreferrer" className="p-2 text-black/60 hover:text-accent transition-colors" title="View product" aria-label="View product"><Eye className="w-4 h-4" /></a>
+                  <button onClick={() => duplicate(p)} className="p-2 text-black/60 hover:text-accent transition-colors" title="Duplicate product" aria-label="Duplicate product"><Copy className="w-4 h-4" /></button>
                   <button onClick={() => startEdit(p)} className="p-2 text-black/60 hover:text-accent transition-colors"><Pencil className="w-4 h-4" /></button>
                   <button onClick={() => remove(p.id)} className="p-2 text-black/60 hover:text-red-500 transition-colors"><Trash2 className="w-4 h-4" /></button>
                 </div>

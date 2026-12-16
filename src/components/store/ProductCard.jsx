@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { Star, Check, Eye } from "lucide-react";
 import { Image } from "@/components/ui/image";
-import { useCart } from "@/lib/cartContext";
 import { useQuickView } from "@/lib/quickViewContext";
 import CompareToggle from "@/components/store/CompareToggle";
 import WishlistToggle from "@/components/store/WishlistToggle";
@@ -16,7 +15,6 @@ const colorMap = {
 const colorFor = (n) => colorMap[String(n).toLowerCase()] || "#9ca3af";
 
 export default function ProductCard({ product, index = 0, compareMode = false }) {
-  const { addItem } = useCart();
   const { formatPrice } = useCurrency();
   const { open: openQuickView } = useQuickView();
   const hasSale = product.sale_price && product.sale_price < product.price;
@@ -110,14 +108,6 @@ export default function ProductCard({ product, index = 0, compareMode = false })
           </div>
         )}
 
-        <div className="mt-auto pt-1">
-          <button
-            onClick={() => addItem(product)}
-            className="w-full text-xs font-medium bg-[#FFD814] text-[#0F1111] py-2 rounded-full hover:bg-[#f5c800] transition-colors"
-          >
-            Add to cart
-          </button>
-        </div>
       </div>
     </div>
   );
