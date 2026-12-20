@@ -1,12 +1,13 @@
 import { Link, Outlet, useLocation } from "react-router-dom";
 import {
   LayoutDashboard, Package, FolderTree, Star, FileText, ShoppingCart,
-  Image as ImageIcon, Settings, ArrowLeft, Film, CreditCard, Newspaper, LayoutTemplate, Truck,
+  Image as ImageIcon, Settings, ArrowLeft, Film, CreditCard, Newspaper, LayoutTemplate, Truck, Shirt,
 } from "lucide-react";
 
 const navItems = [
   { label: "Dashboard", path: "/admin", icon: LayoutDashboard },
   { label: "Products", path: "/admin/products", icon: Package },
+  { label: "Mockup", path: "/admin/mockup", icon: Shirt },
   { label: "Categories", path: "/admin/categories", icon: FolderTree },
   { label: "Reviews", path: "/admin/reviews", icon: Star },
   { label: "Pages", path: "/admin/pages", icon: FileText },

@@ -47,6 +47,7 @@ import AdminSettings from "@/pages/admin/AdminSettings";
 import AdminMedia from "@/pages/admin/AdminMedia";
 import AdminPayments from "@/pages/admin/AdminPayments";
 import AdminBlog from "@/pages/admin/AdminBlog";
+import AdminMockup from "@/pages/admin/AdminMockup";
 import Blog from "@/pages/Blog";
 import BlogPostPage from "@/pages/BlogPostPage";
 
@@ -116,6 +117,7 @@ const AuthenticatedApp = () => {
         <Route path="media" element={<AdminMedia />} />
         <Route path="payments" element={<AdminPayments />} />
         <Route path="blog" element={<AdminBlog />} />
+        <Route path="mockup" element={<AdminMockup />} />
       </Route>
       </Route>
       <Route path="*" element={<PageNotFound />} />
