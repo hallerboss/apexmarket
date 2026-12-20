@@ -24,6 +24,7 @@ export const GARMENTS = [
       { d: "M 738 470 L 814 442", stroke: "deeper", width: 2, opacity: 0.3, dash: "9 7" },
     ],
     printArea: { x: 355, y: 310, w: 290, h: 360 },
+    light: { cx: 500, cy: 520, rx: 250, ry: 330 },
     colors: [
       { name: "White", hex: "#ffffff" },
       { name: "Off White", hex: "#f4f1ea" },
@@ -74,6 +75,7 @@ export const GARMENTS = [
       { d: "M 738 594 L 850 562", stroke: "deeper", width: 3, opacity: 0.22 },
     ],
     printArea: { x: 350, y: 380, w: 300, h: 320 },
+    light: { cx: 500, cy: 600, rx: 255, ry: 340 },
     colors: [
       { name: "Heather Grey", hex: "#9aa0a6" },
       { name: "Charcoal", hex: "#3a3f45" },
@@ -117,6 +119,7 @@ export const GARMENTS = [
       { d: "M 316 1060 L 684 1060", stroke: "deeper", width: 2, opacity: 0.28, dash: "10 8" },
     ],
     printArea: { x: 355, y: 360, w: 290, h: 320 },
+    light: { cx: 500, cy: 570, rx: 245, ry: 330 },
     colors: [
       { name: "White", hex: "#ffffff" },
       { name: "Light Blue", hex: "#b9d0e8" },

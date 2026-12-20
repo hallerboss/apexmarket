@@ -20,25 +20,34 @@ const shade = (hex, amount) => {
   return `rgb(${clamp(r + (target - r) * p)},${clamp(g + (target - g) * p)},${clamp(b + (target - b) * p)})`;
 };
 
-export function buildMockupSvg({ garment, colorHex, logoUrl, logoScale = 0.7, responsive = false }) {
+export function buildMockupSvg({ garment, colorHex, logoUrl, logoScale = 1, responsive = false }) {
   const pa = garment.printArea;
   const boxW = pa.w * logoScale;
   const boxH = pa.h * logoScale;
   const lx = pa.x + (pa.w - boxW) / 2;
   const ly = pa.y + (pa.h - boxH) / 2;
 
-  const light = shade(colorHex, 18);
-  const dark = shade(colorHex, -16);
-  const deeper = shade(colorHex, -34);
+  const light = shade(colorHex, 20);
+  const dark = shade(colorHex, -18);
+  const deeper = shade(colorHex, -42);
   const tone = (v) => ({ dark, deeper, light, white: "#ffffff" }[v] || v);
+  const at = garment.light || { cx: 500, cy: 540, rx: 250, ry: 340 };
 
+  // Each fold gets a shadow stroke plus a thinner offset highlight, which is
+  // what makes fabric read as folded rather than painted.
   const creases = (garment.creases || [])
-    .map(
-      (c) =>
-        `<path d="${c.d}" fill="none" stroke="${c.tone === "light" ? "#ffffff" : deeper}" stroke-width="${
-          c.w || 30
-        }" stroke-opacity="${c.op ?? 0.1}" stroke-linecap="round" filter="url(#soft)"/>`
-    )
+    .map((c) => {
+      const stroke = c.tone === "light" ? "#ffffff" : deeper;
+      const op = c.op ?? 0.1;
+      const w = c.w || 30;
+      return (
+        `<path d="${c.d}" fill="none" stroke="${stroke}" stroke-width="${w}" stroke-opacity="${op}" stroke-linecap="round" filter="url(#soft)"/>` +
+        `<path d="${c.d}" fill="none" stroke="#ffffff" stroke-width="${Math.max(5, w * 0.3)}" stroke-opacity="${Math.min(
+          0.5,
+          op * 1.1
+        )}" stroke-linecap="round" filter="url(#soft)" transform="translate(0 -9)"/>`
+      );
+    })
     .join("");
 
   const details = (garment.details || [])
@@ -58,23 +67,39 @@ export function buildMockupSvg({ garment, colorHex, logoUrl, logoScale = 0.7, re
 
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1250" ${sizeAttrs}>
 <defs>
-<linearGradient id="fabric" x1="0.08" y1="0" x2="0.92" y2="1">
-<stop offset="0" stop-color="${light}"/><stop offset="0.45" stop-color="${colorHex}"/><stop offset="1" stop-color="${dark}"/>
+<linearGradient id="fabric" x1="0.05" y1="0" x2="0.95" y2="1">
+<stop offset="0" stop-color="${shade(colorHex, 14)}"/><stop offset="0.38" stop-color="${colorHex}"/><stop offset="1" stop-color="${dark}"/>
 </linearGradient>
 <linearGradient id="topSheen" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0" stop-color="#ffffff" stop-opacity="0.2"/><stop offset="0.45" stop-color="#ffffff" stop-opacity="0"/>
+<stop offset="0" stop-color="#ffffff" stop-opacity="0.26"/><stop offset="0.4" stop-color="#ffffff" stop-opacity="0"/>
 </linearGradient>
-<filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="14"/></filter>
+<linearGradient id="bottomShade" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="${deeper}" stop-opacity="0"/><stop offset="1" stop-color="${deeper}" stop-opacity="0.5"/>
+</linearGradient>
+<radialGradient id="chest" gradientUnits="userSpaceOnUse" cx="${at.cx}" cy="${at.cy}" r="${at.rx}">
+<stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/><stop offset="0.55" stop-color="#ffffff" stop-opacity="0.07"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+</radialGradient>
+<pattern id="weave" width="5" height="5" patternUnits="userSpaceOnUse">
+<path d="M0 2.5 H5" stroke="${deeper}" stroke-opacity="0.07" stroke-width="1"/>
+<path d="M2.5 0 V5" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/>
+</pattern>
+<filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="13"/></filter>
+<filter id="soft2" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>
 <filter id="drop" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
 <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="11"/><feColorMatrix type="saturate" values="0"/></filter>
 <clipPath id="bodyClip"><path d="${garment.body}"/></clipPath>
 </defs>
 <rect width="1000" height="1250" fill="#ffffff"/>
-<ellipse cx="500" cy="1108" rx="240" ry="22" fill="#000000" opacity="0.1" filter="url(#drop)"/>
-<path d="${garment.body}" fill="url(#fabric)" stroke="${deeper}" stroke-width="2" stroke-opacity="0.28"/>
+<ellipse cx="500" cy="1106" rx="242" ry="21" fill="#000000" opacity="0.11" filter="url(#drop)"/>
+<path d="${garment.body}" fill="url(#fabric)" stroke="${deeper}" stroke-width="2" stroke-opacity="0.3"/>
 <g clip-path="url(#bodyClip)">
-<rect width="1000" height="1250" filter="url(#grain)" opacity="0.055"/>
+<rect width="1000" height="1250" filter="url(#grain)" opacity="0.05"/>
+<rect width="1000" height="1250" fill="url(#weave)"/>
+<ellipse cx="${at.cx}" cy="${at.cy}" rx="${at.rx}" ry="${at.ry}" fill="url(#chest)"/>
 <rect width="1000" height="540" fill="url(#topSheen)"/>
+<rect x="0" y="820" width="1000" height="430" fill="url(#bottomShade)"/>
+<path d="${garment.body}" fill="none" stroke="${deeper}" stroke-width="48" stroke-opacity="0.3" filter="url(#soft)"/>
+<path d="${garment.body}" fill="none" stroke="#ffffff" stroke-width="18" stroke-opacity="0.22" filter="url(#soft)" transform="translate(0 9)"/>
 ${creases}
 </g>
 ${details}

@@ -10,7 +10,7 @@ const loadImage = (src) =>
     img.src = src;
   });
 
-export async function renderMockupBlob({ garment, color, logoUrl, logoScale = 0.7, scale = 2 }) {
+export async function renderMockupBlob({ garment, color, logoUrl, logoScale = 1, scale = 2 }) {
   const svg = buildMockupSvg({ garment, colorHex: color, logoUrl, logoScale });
   const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }));
   try {

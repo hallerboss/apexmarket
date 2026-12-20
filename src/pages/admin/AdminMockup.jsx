@@ -11,7 +11,7 @@ export default function AdminMockup() {
   const [garmentId, setGarmentId] = useState(GARMENTS[0].id);
   const [colorHex, setColorHex] = useState(GARMENTS[0].colors[0].hex);
   const [logoUrl, setLogoUrl] = useState("");
-  const [logoScale, setLogoScale] = useState(0.7);
+  const [logoScale, setLogoScale] = useState(1);
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
   const [description, setDescription] = useState("");
@@ -112,7 +112,7 @@ export default function AdminMockup() {
             </div>
 
             <div>
-              <label className="admin-label">Fabric Colour</label>
+              <label className="admin-label">Fabric Colour — {colorName}</label>
               <div className="flex flex-wrap items-center gap-2">
                 {garment.colors.map((c) => (
                   <button
