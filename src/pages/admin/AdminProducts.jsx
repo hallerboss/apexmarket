@@ -8,6 +8,7 @@ import RichTextEditor from "@/components/admin/RichTextEditor";
 import ProductAgentChat from "@/components/admin/ProductAgentChat";
 import FieldAIButton from "@/components/admin/FieldAIButton";
 import GoogleMerchantSyncButton from "@/components/admin/GoogleMerchantSyncButton";
+import MockupPanel from "@/components/admin/mockup/MockupPanel";
 import { resizeImageFile } from "@/lib/imageResize";
 
 const COUNTRIES = ["United States", "United Kingdom", "Canada", "Australia", "Germany", "France", "Spain", "Italy", "Netherlands", "Pakistan", "India", "UAE", "Saudi Arabia", "China", "Japan", "Brazil", "Mexico", "South Africa"];
@@ -574,6 +575,13 @@ export default function AdminProducts() {
             <div>
               <label className="admin-label">Tags (comma separated)</label>
               <input value={(editing.tags || []).join(", ")} onChange={(e) => setEditing({ ...editing, tags: e.target.value.split(",").map((t) => t.trim()).filter(Boolean) })} className="admin-input" />
+            </div>
+
+            {/* Logo mockup — build a product image from a logo */}
+            <div className="border-t border-white/10 pt-5">
+              <h4 className="text-[11px] uppercase tracking-[0.2em] font-semibold text-white mb-1">Logo Mockup — Create Product Image</h4>
+              <p className="text-[11px] text-white mb-4">Put a logo on a t-shirt, hoodie or shirt, then add the render to this product's images.</p>
+              <MockupPanel onUse={(url) => setEditing((e) => ({ ...e, images: [...new Set([...(e.images || []), url])] }))} />
             </div>
           </div>
 
