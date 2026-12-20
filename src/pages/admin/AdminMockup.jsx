@@ -88,7 +88,7 @@ export default function AdminMockup() {
               color={colorHex}
               logoUrl={logoUrl}
               logoScale={logoScale}
-              className="w-full h-auto max-h-[520px] mx-auto"
+              className="w-full max-w-[420px] mx-auto"
             />
           </div>
 
@@ -153,7 +153,7 @@ export default function AdminMockup() {
               <input
                 type="range"
                 min="0.3"
-                max="1"
+                max="2"
                 step="0.05"
                 value={logoScale}
                 onChange={(e) => setLogoScale(parseFloat(e.target.value))}
