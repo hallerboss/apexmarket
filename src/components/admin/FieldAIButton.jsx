@@ -48,7 +48,13 @@ export default function FieldAIButton({ type, imageUrl, productName, productDesc
         }
       }
     } catch (err) {
-      setError(err?.response?.data?.error || err?.message || "AI generation failed");
+      const raw = err?.response?.data?.error || err?.message || "AI generation failed";
+      const outOfCredits = err?.response?.status === 402 || /\b402\b/.test(String(raw));
+      setError(
+        outOfCredits
+          ? "AI features are paused — this workspace has run out of integration credits. They reset on 2027-01-01, or upgrade the plan to use them now."
+          : raw
+      );
     } finally {
       setLoading(false);
     }
